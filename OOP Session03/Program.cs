@@ -1,4 +1,5 @@
-﻿using System.Drawing;
+﻿using System.Diagnostics.Contracts;
+using System.Drawing;
 using System.Numerics;
 using System.Reflection.Metadata;
 using System.Timers;
@@ -13,46 +14,51 @@ namespace OOP_Session03
         {
             #region Question1
 
-            //a) What is the difference between Method Overloading and Method Overriding?
 
-            // Point Overloading                                                                      Overriding
+            //a) What is Abstraction in Object-Oriented Programming?
 
-            //Concept           Same method name with a different Parameter List.              	Redefining an inherited method in the Child Class.
+            //  Abstraction is the process of hiding implementation details and showing only the essential features of an object
 
-            // Polymorphism      Static Polymorphism                                                          .Dynamic Polymorphism.
+            //  //b) Why is abstraction considered one of the four pillars of OOP?
 
+            //  Abstraction is one of the four pillars of OOP because it reduces complexity by hiding implementation details and showing only essential features, making code easier to use and maintain
 
-            //  Binding               Compile-                                                                    Time.Runtime.
-
-            //  Keywords         Used Same name with different Parameters.                  virtual in the Parent Class and override in the Child Class.
-
-
-            // // b) What is the difference between Static Binding and Dynamic Binding?
-
-
-            // Static Binding: The method to be executed is determined at compile time, and the selection depends on the Reference Type.
-
-            // Dynamic Binding: The method to be executed is determined at runtime, and the selection depends on the Actual Object Type.It occurs with methods that use virtual and override.
             #endregion
-
-
             #region Question2
 
-            // //a) What is the purpose of the sealed keyword when applied to a class?
-            // It prevents any other class from inheriting from it
+            //  //a) What is the difference between an Abstract Class and an Interface?
 
-            // //b) What is the difference between a sealed class and a sealed method?
+            //  Abstract Class
 
-            // sealed class : It prevents any other class from inheriting from it
+            //   Can contain fields
 
-            //                 sealed method :It prevents any Child Class from overriding the method again.
+            //   Can have constructors
 
-            //      //Can a sealed method be overridden? Why?
-            //No, a sealed method cannot be overridden again because the sealed keyword prevents derived classes from overriding that method.]
+            //Can contain implemented and abstract methods
+
+            // A class can inherit from only one abstract class
+
+
+            //  Interface
+            //  Cannot contain instance fields.
+
+            //  Defines a contract that classes must follow.
+            //  Cannot have instance constructors.          
+            //class can implement multiple interfaces.
+
+
+
+            //  //b) When would you choose an Interface instead of an Abstract Class?
+            //  I would choose an Interface when different classes need to implement the same functionality, but they do not share a common base class
+            //  ///c) Can a class inherit from multiple abstract classes? Can it implement multiple interfaces?
+            //  class cannot inherit from multiple abstract classes.It can inherit from only one class.
+            // class can implement multiple interfaces.
+
+
             #endregion
 
             #region Question3 
-           
+
 
 
 
@@ -163,6 +169,36 @@ namespace OOP_Session03
             Console.WriteLine("\n All Shipments ");
 
             center.PrintAllShipments();
+
+
+            center.PrintTrackingStatuses();
+
+            DeliveryReport report = new DeliveryReport();
+
+            IInsurable[] insurableShipments =
+                {
+                 standard,
+                 express,
+                 international
+                };
+
+            foreach (IInsurable item in insurableShipments)
+            {
+                report.PrintInsurance(item);
+            }
+
+            ITrackable[] trackableShipments =
+             {
+                 standard,
+                 express,
+                 international
+             };
+
+
+            foreach (ITrackable item in trackableShipments)
+            {
+                report.PrintShipment(item);
+            }
 
 
             standard.UpdateWeight(5);
@@ -296,9 +332,10 @@ namespace OOP_Session03
         }
 
 
-        #endregion
 
+        #endregion
 
 
     }
 }
+    

@@ -116,6 +116,16 @@ namespace OOP_Session03
             if (!found)
                 Console.WriteLine("No shipments found.");
         }
+        public void PrintTrackingStatuses()
+        {
+            foreach (Shipment item in ShipmentsField)
+            {
+                if (item != null && item is ITrackable trackable)
+                {
+                    Console.WriteLine(trackable.GetTrackingStatus());
+                }
+            }
+        }
 
         #endregion
     }

@@ -4,7 +4,7 @@ using System.Text;
 
 namespace OOP_Session03
 {
-    public class InternationalShipment : Shipment
+    public class InternationalShipment : Shipment,ITrackable,IInsurable
     {
         #region Fields
 
@@ -39,10 +39,9 @@ namespace OOP_Session03
         {
             get
             {
-                return base.EstimatedCost + CustomsFee;
+                return DeliveryFee + (Weight * 5) + CustomsFee;
             }
         }
-
         #endregion
 
         #region Constructor
@@ -72,14 +71,32 @@ namespace OOP_Session03
 
         public override void PrintShipment()
         {
-            base.PrintShipment();
+            Console.WriteLine("International Shipment");
+            Console.WriteLine($"Tracking Code: {TrackingCode}");
+            Console.WriteLine($"Description: {Description}");
+            Console.WriteLine($"Weight: {Weight}");
+            Console.WriteLine($"Delivery Fee: {DeliveryFee}");
+            Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
             Console.WriteLine($"Destination Country: {DestinationCountry}");
             Console.WriteLine($"Customs Fee: {CustomsFee}");
+            Console.WriteLine($"Estimated Cost: {EstimatedCost}");
         }
         public virtual void GenerateCustomsReport()
         {
             Console.WriteLine("Generating Customs Report...");
         }
+        public string GetTrackingStatus()
+        {
+            return "Delivered";
+        }
+
+        public decimal CalculateInsurance()
+        {
+            return EstimatedCost * 0.12m;
+        }
         #endregion
+
+
+
     }
 }

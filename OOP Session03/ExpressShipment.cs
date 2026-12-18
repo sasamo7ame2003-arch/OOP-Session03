@@ -4,7 +4,7 @@ using System.Text;
 
 namespace OOP_Session03
 {
-    public class ExpressShipment : Shipment
+    public class ExpressShipment : Shipment,ITrackable,IInsurable
     {
         #region Fields
 
@@ -28,7 +28,7 @@ namespace OOP_Session03
         {
             get
             {
-                return base.EstimatedCost + ExtraFee;
+                return DeliveryFee + (Weight * 5) + ExtraFee;
             }
         }
 
@@ -53,20 +53,34 @@ namespace OOP_Session03
             ExtraFee = extraFee;
         }
 
+
         #endregion
 
         #region Methods
 
         public override void PrintShipment()
         {
-            base.PrintShipment();
+            Console.WriteLine("Express Shipment");
+            Console.WriteLine($"Tracking Code: {TrackingCode}");
+            Console.WriteLine($"Description: {Description}");
+            Console.WriteLine($"Weight: {Weight}");
+            Console.WriteLine($"Delivery Fee: {DeliveryFee}");
             Console.WriteLine($"Extra Fee: {ExtraFee}");
+            Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
+            Console.WriteLine($"Estimated Cost: {EstimatedCost}");
         }
 
         #endregion
 
 
+        public string GetTrackingStatus()
+        {
+            return "Out for Delivery";
+        }
 
-
+        public decimal CalculateInsurance()
+        {
+            return EstimatedCost * 0.08m;
+        }
     }
 }
